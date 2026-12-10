@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F5F1E8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Scrap-Built Rolling Plywood Cart — 3D &amp; Cut List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-Dnb9CzDq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BE5tugiR.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-brand">
+      <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M4 20h16v-6L8 4H4v16z" />
+        <circle cx="7" cy="21" r="1.5" />
+        <circle cx="17" cy="21" r="1.5" />
+      </svg>
+      <span class="brand-title">Scrap Cart Studio</span>
+      <div class="segmented" role="group" aria-label="Cart Design Variant">
+        <button type="button" id="btn-var-wide" class="seg-btn" data-variant="wide">Wide 37&Prime;&times;27&Prime;</button>
+        <button type="button" id="btn-var-deep" class="seg-btn active" data-variant="deep">Deep 23&Prime;&times;27&Prime;</button>
+      </div>
+      <span class="brand-dim mono" id="brand-dim">23.0&Prime;W &times; 27.0&Prime;D &times; ~29.5&Prime;H</span>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Page sections">
+      <a href="#studio">3D Studio</a>
+      <a href="#scrap-maps">Scrap Maps</a>
+      <a href="#angle-guides">Angle Cuts</a>
+      <a href="#cut-list">Cut List</a>
+      <a href="#hardware">Hardware</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="segmented" role="group" aria-label="Plywood Thickness">
+        <button type="button" id="btn-ply-075" class="seg-btn ply-btn active" data-ply="0.75">3/4&Prime; Nom</button>
+        <button type="button" id="btn-ply-0719" class="seg-btn ply-btn" data-ply="0.71875">23/32&Prime; Act</button>
+      </div>
+      <button type="button" id="btn-print" class="btn-secondary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M6 9V2h12v7" />
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <rect x="6" y="14" width="12" height="8" />
+        </svg>
+        Print Cut Sheet
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Above-the-fold 3D Workbench -->
+    <section id="studio" class="studio-shell">
+      <div class="viewport-col">
+        <div class="canvas-stage" id="canvas-stage">
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="cart-canvas" aria-label="Interactive 3D plywood cart model"></canvas>
+
+            <div class="stage-overlay-top no-print">
+              <div class="camera-group" role="group" aria-label="Camera views">
+                <button type="button" class="cam-btn active" data-cam="iso">Iso</button>
+                <button type="button" class="cam-btn" data-cam="front">Front</button>
+                <button type="button" class="cam-btn" data-cam="side">Side</button>
+                <button type="button" class="cam-btn" data-cam="rear">Rear</button>
+                <button type="button" class="cam-btn" data-cam="under">Under</button>
+              </div>
+              <div class="hint-chip mono" id="stage-hint">Drag to orbit &middot; Scroll to zoom &middot; Click any part</div>
+            </div>
+          </div>
+
+          <div class="stage-overlay-bottom no-print">
+            <div class="control-row">
+              <button type="button" id="btn-explode" class="btn-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+                <span id="explode-btn-label">Explode View</span>
+              </button>
+
+              <label class="slider-wrap" for="explode-slider">
+                <span class="slider-label">Separation</span>
+                <input type="range" id="explode-slider" min="0" max="100" value="0" />
+                <span class="slider-val mono" id="explode-val">0%</span>
+              </label>
+
+              <div class="toggle-group">
+                <button type="button" id="btn-dims" class="toggle-btn" aria-pressed="true">Dimensions</button>
+                <button type="button" id="btn-pockets" class="toggle-btn" aria-pressed="true">Pocket Holes</button>
+                <button type="button" id="btn-scrap-color" class="toggle-btn" aria-pressed="false">Color by Scrap</button>
+                <button type="button" id="btn-load-test" class="toggle-btn" aria-pressed="false">Load Test Panels</button>
+                <button type="button" id="btn-twin-dock" class="toggle-btn" aria-pressed="false">Twin Dock</button>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <span class="step-row-label">Build Step</span>
+              <div class="step-pills" id="step-pills" role="group" aria-label="Assembly sequence"></div>
+              <span class="step-caption" id="step-caption">Showing all 7 assembly stages (23 cut pieces)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="inspector-col no-print" aria-label="Part Inspector and Selector">
+        <div class="inspector-head">
+          <h1>3D Part Inspector</h1>
+          <button type="button" id="btn-clear-sel" class="link-btn" hidden>Clear selection</button>
+        </div>
+
+        <div class="inspector-body" id="inspector-panel"></div>
+
+        <div class="quick-parts-head">
+          <span id="quick-count-label">All 18 Cut Pieces</span>
+          <span class="mono" id="cut-progress-badge">0 / 18 cut</span>
+        </div>
+        <div class="quick-parts-list" id="quick-parts-list"></div>
+      </aside>
+    </section>
+
+    <!-- Section 2: 6 Scrap Board Nesting Maps -->
+    <section id="scrap-maps" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>6-Scrap Board Cut Maps</h2>
+          <p class="section-sub">Every cut fits inside your exact 6 scrap boards with 1/8&Prime; saw kerf clearance. Click any piece to inspect it in 3D.</p>
+        </div>
+        <div class="scrap-summary mono" id="scrap-summary">
+          18 pieces &middot; 3,463 / 5,927 sq in (~58% net yield) &middot; 0 extra sheets
+        </div>
+      </div>
+
+      <div class="map-legend">
+        <span class="legend-item">
+          <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
+            <path d="M 3,2.5 A 3,3 0 1,0 3,8.5 L 11,7.5 L 15,5.5 L 11,3.5 Z" fill="#22577A" />
+          </svg>
+          Pocket hole (3/4&Prime; jig, 1-1/4&Prime; coarse screw, arrow = exit edge)
+        </span>
+        <span class="legend-item">
+          <svg width="20" height="8" viewBox="0 0 20 8" aria-hidden="true">
+            <line x1="0" y1="4" x2="20" y2="4" stroke="#B84A24" stroke-width="2" stroke-dasharray="4 3" />
+          </svg>
+          Angled saw cut (see enlarged guides below)
+        </span>
+      </div>
+
+      <div class="board-grid" id="board-grid"></div>
+    </section>
+
+    <!-- Section 3: Enlarged Angle Cut & Pocket-Hole Guides -->
+    <section id="angle-guides" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Angle Cut &amp; Pocket-Hole Layout Guides</h2>
+          <p class="section-sub">Measure from the factory corners, verify the diagonal with a tape measure, clamp a straightedge along the dashed cut, then drill pocket holes on the noted face.</p>
+        </div>
+        <div class="scrap-summary mono" id="pocket-summary-badge">
+          55 pocket holes &middot; 3/4&Prime; jig setting &middot; 1-1/4&Prime; coarse screws
+        </div>
+      </div>
+
+      <div class="angle-grid" id="angle-grid"></div>
+    </section>
+
+    <!-- Section 4: Interactive Check-Off Cut List -->
+    <section id="cut-list" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2>Shop Cut List</h2>
+          <p class="section-sub">Check pieces off as you cut them. Progress saves automatically in this browser.</p>
+        </div>
+        <div class="cut-toolbar no-print">
+          <div class="filter-pills" id="board-filter-pills" role="group" aria-label="Filter by scrap board"></div>
+          <button type="button" id="btn-reset-checks" class="btn-secondary">Reset Checks</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="cut-table">
+          <thead>
+            <tr>
+              <th class="col-check no-print">Cut</th>
+              <th>Board</th>
+              <th>Part Name</th>
+              <th>Dimensions</th>
+              <th>Qty</th>
+              <th>Sheet Position (1/8&Prime; Kerf)</th>
+              <th>Pocket Holes</th>
+              <th>Build Step</th>
+            </tr>
+          </thead>
+          <tbody id="cut-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Hardware & Garage Build Notes -->
+    <section id="hardware" class="section-block section-last">
+      <div class="section-header">
+        <div>
+          <h2>Hardware &amp; Engineering Notes</h2>
+          <p class="section-sub">Caster placement, snag-free docking hardware, and shop-floor safeguards built into this layout.</p>
+        </div>
+      </div>
+
+      <div class="hardware-split">
+        <div class="table-wrap">
+          <table class="cut-table">
+            <thead>
+              <tr>
+                <th>Hardware Item</th>
+                <th>Qty</th>
+                <th>Spec</th>
+                <th>Placement</th>
+              </tr>
+            </thead>
+            <tbody id="hardware-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="notes-panel">
+          <h3>Key Design Safeguards</h3>
+          <ul class="notes-list" id="notes-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
