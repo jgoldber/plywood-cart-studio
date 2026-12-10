@@ -244,29 +244,37 @@ export class AngleGuides {
 
     const plates = this.variantId === 'deep'
       ? [
-          this._buildBoardAPlate({
+          this._buildSingleBlankPlate({
             partIds: ['v2-side-left', 'v2-side-right'],
+            isWide: true,
             parts,
-            title: 'Board A (48" × 33") — Outer Sloped Walls (2×)',
-            depth: 27.0,
-            backH: 23.0,
-            frontH: 9.5,
+            title: 'Boards B1 & B2 (48" × 23") — Clamp & Gang-Cut Outer Walls (2×)',
+            blankW: 27.0,
+            blankH: 23.0,
             topFlat: 7.0,
-            diagGap: '8.25"',
-            color: '#C98A3E',
+            frontH: 9.5,
+            color: '#3B6E8C',
+            faceNote: '2× stacked blanks · 0 pocket holes · screw upward from under deck (3", 9.5", 16.5", 24")',
+            calloutColor: '#59534A',
+            steps: [
+              'Crosscut two 27.0" × 23.0" blanks (one from Board B1, one from Board B2) using their factory 23" width with zero rip cuts.',
+              'Stack both blanks dead-flush on all 4 edges (1-1/2" total thickness) and clamp firmly outside the dashed cut line.',
+              'Mark 1 at 7" along top and 2 at 9-1/2" up front, tape-check 24-1/8" diagonal, clamp straightedge, and gang-cut both walls in one pass.',
+              'Attach to Deck (0 Pocket Holes): Glue onto outer deck edges and drive 4 countersunk #8 × 1-5/8" screws upward through the open deck perimeter at 3", 9.5", 16.5", 24".',
+            ],
           }),
           this._buildSingleBlankPlate({
             partId: 'v2-div-a',
             parts,
-            title: 'Board B2 — Divider A (23" Tall)',
+            title: 'Board A — Divider A (23" Tall)',
             blankW: dims.innerD,
             blankH: 23.0,
             topFlat: 6.25,
             frontH: 9.5,
-            color: '#4A7C59',
+            color: '#C98A3E',
             faceNote: 'Flip cutout over · drill 7 pocket holes on Left (Lane 1) face',
             steps: [
-              `Crosscut blank to ${formatInches(dims.innerD)} wide × 23" tall from Board B2 left edge.`,
+              `Cut a 23" × ${formatInches(dims.innerD)} blank from Board A right of the Deck (x: 23-1/8" to 46-1/8", rotated 90°).`,
               'Mark 1 at 6-1/4" along top edge; mark 2 at 9-1/2" up from bottom-right corner.',
               `Tape-check diagonal (${formatInches(Math.hypot(dims.innerD - 6.25, 13.5))}), clamp straightedge, saw off hatched waste, then flip piece over and drill 7 pocket holes on Left face.`,
             ],
@@ -500,15 +508,16 @@ export class AngleGuides {
     return card;
   }
 
-  _buildSingleBlankPlate({ partId, parts, title, blankW, blankH, topFlat, frontH, color, faceNote, steps }) {
-    const part = parts.find((p) => p.id === partId);
+  _buildSingleBlankPlate({ partId, partIds, parts, title, blankW, blankH, topFlat, frontH, color, faceNote, calloutColor = '#22577A', isWide = false, steps }) {
+    const ids = partIds || [partId];
+    const part = parts.find((p) => p.id === ids[0]);
     const run = blankW - topFlat;
     const drop = blankH - frontH;
     const deg = ((Math.atan2(drop, run) * 180) / Math.PI).toFixed(1);
     const diagStr = formatInches(Math.hypot(run, drop));
 
     const card = document.createElement('article');
-    card.className = 'angle-plate';
+    card.className = isWide ? 'angle-plate wide' : 'angle-plate';
     card.innerHTML = `
       <div class="angle-plate-head">
         <div class="board-title">
@@ -526,8 +535,8 @@ export class AngleGuides {
     const padR = 52;
     const padT = 40;
     const padB = 42;
-    const maxDrawW = 360;
-    const maxDrawH = 220;
+    const maxDrawW = isWide ? 500 : 360;
+    const maxDrawH = isWide ? 260 : 220;
     const scale = Math.min(maxDrawW / blankW, maxDrawH / blankH);
     const bw = blankW * scale;
     const bh = blankH * scale;
@@ -535,7 +544,7 @@ export class AngleGuides {
     const svgH = bh + padT + padB;
 
     const svg = el('svg', { class: 'board-svg', viewBox: `0 0 ${svgW} ${svgH}`, role: 'img', 'aria-label': title });
-    const hatchFill = addHatchPattern(svg, `hatch-${partId}`);
+    const hatchFill = addHatchPattern(svg, `hatch-${ids[0]}`);
     const toX = (x) => padL + x * scale;
     const toY = (y) => padT + (blankH - y) * scale;
 
@@ -596,28 +605,41 @@ export class AngleGuides {
     drawMarkPin(svg, toX(topFlat), toY(blankH), 1, topFlat > 0 ? formatInches(topFlat) : '0"', 10, -6);
     drawMarkPin(svg, toX(blankW), toY(frontH), 2, formatInches(frontH), 10, -4);
 
-    // Pocket holes mapped from board coordinates back into blank local (0..blankW, 0..blankH)
+    // Pocket holes drawn from upright local coordinates & aim direction
     if (part && part.pocketHoles.length > 0) {
-      const originX = part.boardShape.points[0][0];
-      const originY = part.boardShape.points[0][1];
       for (const h of part.pocketHoles) {
-        drawPocketSymbol(svg, toX(h.bx - originX), toY(h.by - originY), h.dir);
+        const symDir = h.aim[0] < 0 ? 'left' : h.aim[0] > 0 ? 'right' : h.aim[1] < 0 ? 'down' : 'up';
+        drawPocketSymbol(svg, toX(h.local3d[0]), toY(h.local3d[1]), symDir);
       }
-      svg.appendChild(
-        el(
-          'text',
-          {
-            x: toX(blankW * 0.54),
-            y: toY(3.3),
-            'text-anchor': 'middle',
-            fill: '#22577A',
-            'font-size': 9.5,
-            'font-weight': 600,
-            'font-family': 'JetBrains Mono, monospace',
-          },
-          faceNote
-        )
-      );
+    }
+    if (faceNote) {
+      const partsNote = faceNote.split(' · ');
+      const lines = [];
+      let cur = '';
+      for (const seg of partsNote) {
+        const candidate = cur ? `${cur} · ${seg}` : seg;
+        if (cur && candidate.length * 5.7 > bw + 40) {
+          lines.push(cur);
+          cur = seg;
+        } else {
+          cur = candidate;
+        }
+      }
+      if (cur) lines.push(cur);
+
+      const textEl = el('text', {
+        x: toX(blankW * 0.52),
+        y: toY(lines.length > 1 ? 4.3 : 3.3),
+        'text-anchor': 'middle',
+        fill: calloutColor,
+        'font-size': 9.5,
+        'font-weight': 600,
+        'font-family': 'JetBrains Mono, monospace',
+      });
+      lines.forEach((line, idx) => {
+        textEl.appendChild(el('tspan', { x: toX(blankW * 0.52), dy: idx === 0 ? 0 : 12 }, line));
+      });
+      svg.appendChild(textEl);
     }
 
     card.appendChild(svg);
@@ -627,8 +649,10 @@ export class AngleGuides {
     stepsEl.innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
     card.appendChild(stepsEl);
 
-    card.addEventListener('click', () => this.onSelectPart(partId));
-    this.plateMap.set([partId], card);
+    card.addEventListener('click', () => {
+      if (part) this.onSelectPart(part.id);
+    });
+    this.plateMap.set(ids, card);
     return card;
   }
 }
