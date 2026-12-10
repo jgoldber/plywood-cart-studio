@@ -592,7 +592,7 @@ export class CartScene {
     const insertPoints = isDeep
       ? [
           { pos: [10.0, deckTop + 21.375, -13.5 - this.plyThickness - 0.35], exp: [4, 5.5, -15] },
-          { pos: [10.0, deckTop + 2.5, -13.5 - this.plyThickness - 0.35], exp: [4, 0, -15] },
+          { pos: [10.0, deckTop + 3.25, -13.5 - this.plyThickness - 0.35], exp: [4, 0, -15] },
           { pos: [10.0, deckTop + 4.5, 13.5 + this.plyThickness + 0.35], exp: [4, 1.5, 15] },
         ]
       : [

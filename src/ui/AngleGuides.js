@@ -264,11 +264,11 @@ export class AngleGuides {
             topFlat: 6.25,
             frontH: 9.5,
             color: '#4A7C59',
-            faceNote: 'Drill 7 pocket holes on Lane 2 (right) face',
+            faceNote: 'Flip cutout over · drill 7 pocket holes on Left (Lane 1) face',
             steps: [
               `Crosscut blank to ${formatInches(dims.innerD)} wide × 23" tall from Board B2 left edge.`,
               'Mark 1 at 6-1/4" along top edge; mark 2 at 9-1/2" up from bottom-right corner.',
-              `Tape-check diagonal (${formatInches(Math.hypot(dims.innerD - 6.25, 13.5))}), clamp straightedge, saw off hatched waste, then drill 7 pocket holes.`,
+              `Tape-check diagonal (${formatInches(Math.hypot(dims.innerD - 6.25, 13.5))}), clamp straightedge, saw off hatched waste, then flip piece over and drill 7 pocket holes on Left face.`,
             ],
           }),
           this._buildSingleBlankPlate({
@@ -280,11 +280,11 @@ export class AngleGuides {
             topFlat: 12.75,
             frontH: 9.5,
             color: '#6E567F',
-            faceNote: 'Drill 6 pocket holes on Lane 3 (right) face',
+            faceNote: 'Flip cutout over · drill 6 pocket holes on Left (Lane 2) face',
             steps: [
               `Crosscut blank to ${formatInches(dims.innerD)} wide × 14" tall from Board E left end.`,
               'Mark 1 at 12-3/4" along top edge; mark 2 at 9-1/2" up from bottom-right corner.',
-              `Tape-check diagonal (${formatInches(Math.hypot(dims.innerD - 12.75, 4.5))}), clamp straightedge, saw off hatched waste, then drill 6 pocket holes.`,
+              `Tape-check diagonal (${formatInches(Math.hypot(dims.innerD - 12.75, 4.5))}), clamp straightedge, saw off hatched waste, then flip piece over and drill 6 pocket holes on Left face.`,
             ],
           }),
         ]
@@ -449,7 +449,7 @@ export class AngleGuides {
     if (p1) p1.pocketHoles.forEach((h) => drawPocketSymbol(svg, toX(h.bx), toY(h.by), h.dir));
     if (p2) p2.pocketHoles.forEach((h) => drawPocketSymbol(svg, toX(h.bx), toY(h.by), h.dir));
 
-    // Pocket hole spacing callout along Side #1 bottom edge
+    // Fastener callout along Side #1 & Side #2 bottom edges
     svg.appendChild(
       el(
         'text',
@@ -457,12 +457,12 @@ export class AngleGuides {
           x: toX(13.5),
           y: toY(3.4),
           'text-anchor': 'middle',
-          fill: '#22577A',
+          fill: '#59534A',
           'font-size': 10,
           'font-weight': 600,
           'font-family': 'JetBrains Mono, monospace',
         },
-        '4× pocket holes (inside face): 3", 9.5", 16.5", 24"'
+        '0 pocket holes · screw upward from under deck (3", 9.5", 16.5", 24")'
       )
     );
     svg.appendChild(
@@ -472,12 +472,12 @@ export class AngleGuides {
           x: toX(34.5),
           y: toY(29.2),
           'text-anchor': 'middle',
-          fill: '#22577A',
+          fill: '#59534A',
           'font-size': 10,
           'font-weight': 600,
           'font-family': 'JetBrains Mono, monospace',
         },
-        '4× pocket holes (drill opposite/inside face)'
+        '0 pocket holes · screw upward from under deck'
       )
     );
 
@@ -489,7 +489,7 @@ export class AngleGuides {
       <li><strong>Side #1 (Bottom-Left):</strong> Measure ${depth}" right along bottom, ${backH}" up left, mark <strong>1</strong> at ${topFlat}" across top and <strong>2</strong> at ${frontH}" up front.</li>
       <li><strong>Verify &amp; Saw Side #1:</strong> Tape-check <strong>1</strong> to <strong>2</strong> equals <span class="mono">${diagStr}</span>, clamp a straightedge, and saw along the dashed line.</li>
       <li><strong>Side #2 (Top-Right):</strong> Lay Side #1 rotated 180&deg; in the top-right corner as a template (or measure <strong>3</strong> &amp; <strong>4</strong>) and cut (${diagGap} waste gap).</li>
-      <li><strong>Pocket Holes (3/4" Jig):</strong> Drill 4 holes at <strong>3", 9.5", 16.5", 24"</strong> on Side #1's face-up side and Side #2's <em>opposite</em> inside face so outer walls stay smooth.</li>
+      <li><strong>Attach to Deck (0 Pocket Holes):</strong> Glue onto the outer deck edges and drive 4 countersunk <strong>#8 &times; 1-5/8"</strong> screws straight up from under the open deck perimeter at <strong>3", 9.5", 16.5", 24"</strong> (prevents outward edge blowout).</li>
     `;
     card.appendChild(stepsEl);
 

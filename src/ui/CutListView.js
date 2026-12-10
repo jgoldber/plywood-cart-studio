@@ -58,7 +58,7 @@ export class CutListView {
             <span class="kv-v">Step ${selected.step}: ${stepMeta ? stepMeta.title : ''}</span>
           </div>
           <div class="kv-item kv-span-2">
-            <span class="kv-k">Pocket Holes (3/4&Prime; Jig)</span>
+            <span class="kv-k">Fasteners &amp; Pocket Holes</span>
             <span class="kv-v">${selected.pocketSummary || 'None'}</span>
           </div>
         </div>
