@@ -254,13 +254,13 @@ export class AngleGuides {
             topFlat: 7.0,
             frontH: 9.5,
             color: '#3B6E8C',
-            faceNote: '2× stacked blanks · 0 pocket holes · screw upward from under deck (3", 9.5", 16.5", 24")',
-            calloutColor: '#59534A',
+            faceNote: '4× outside pocket holes (3", 9.5", 16.5", 24") · flip Side #1, drill Side #2 face-up',
+            calloutColor: '#22577A',
             steps: [
               'Crosscut two 27.0" × 23.0" blanks (one from Board B1, one from Board B2) using their factory 23" width with zero rip cuts.',
               'Stack both blanks dead-flush on all 4 edges (1-1/2" total thickness) and clamp firmly outside the dashed cut line.',
               'Mark 1 at 7" along top and 2 at 9-1/2" up front, tape-check 24-1/8" diagonal, clamp straightedge, and gang-cut both walls in one pass.',
-              'Attach to Deck (0 Pocket Holes): Glue onto outer deck edges and drive 4 countersunk #8 × 1-5/8" screws upward through the open deck perimeter at 3", 9.5", 16.5", 24".',
+              'Pocket Holes (Outside Face, 3/4" Jig): Unclamp the pair, flip Side #1 over and keep Side #2 face-up, then drill 4 bottom holes (3", 9.5", 16.5", 24") so screws angle inward into the deck.',
             ],
           }),
           this._buildSingleBlankPlate({
@@ -465,12 +465,12 @@ export class AngleGuides {
           x: toX(13.5),
           y: toY(3.4),
           'text-anchor': 'middle',
-          fill: '#59534A',
+          fill: '#22577A',
           'font-size': 10,
           'font-weight': 600,
           'font-family': 'JetBrains Mono, monospace',
         },
-        '0 pocket holes · screw upward from under deck (3", 9.5", 16.5", 24")'
+        '4× outside pocket holes (flip over): 3", 9.5", 16.5", 24"'
       )
     );
     svg.appendChild(
@@ -480,12 +480,12 @@ export class AngleGuides {
           x: toX(34.5),
           y: toY(29.2),
           'text-anchor': 'middle',
-          fill: '#59534A',
+          fill: '#22577A',
           'font-size': 10,
           'font-weight': 600,
           'font-family': 'JetBrains Mono, monospace',
         },
-        '0 pocket holes · screw upward from under deck'
+        '4× outside pocket holes (drill face-up)'
       )
     );
 
@@ -497,7 +497,7 @@ export class AngleGuides {
       <li><strong>Side #1 (Bottom-Left):</strong> Measure ${depth}" right along bottom, ${backH}" up left, mark <strong>1</strong> at ${topFlat}" across top and <strong>2</strong> at ${frontH}" up front.</li>
       <li><strong>Verify &amp; Saw Side #1:</strong> Tape-check <strong>1</strong> to <strong>2</strong> equals <span class="mono">${diagStr}</span>, clamp a straightedge, and saw along the dashed line.</li>
       <li><strong>Side #2 (Top-Right):</strong> Lay Side #1 rotated 180&deg; in the top-right corner as a template (or measure <strong>3</strong> &amp; <strong>4</strong>) and cut (${diagGap} waste gap).</li>
-      <li><strong>Attach to Deck (0 Pocket Holes):</strong> Glue onto the outer deck edges and drive 4 countersunk <strong>#8 &times; 1-5/8"</strong> screws straight up from under the open deck perimeter at <strong>3", 9.5", 16.5", 24"</strong> (prevents outward edge blowout).</li>
+      <li><strong>Pocket Holes (Outside Face, 3/4" Jig):</strong> Drill 4 bottom holes at <strong>3", 9.5", 16.5", 24"</strong> on Side #1's <em>opposite</em> face (flip over) and Side #2's face-up side so all screws angle inward into the deck.</li>
     `;
     card.appendChild(stepsEl);
 
